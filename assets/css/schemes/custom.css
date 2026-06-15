@@ -1,0 +1,52 @@
+@meta {
+  color-scheme: dark;
+}
+
+:root {
+  /* --- CORES DO SITE: PRETO E ROXO --- */
+  
+  /* Substituição dos Cinzas por Preto e Roxo Ultra-Escuro */
+  --color-neutral-900: 0, 0, 0;         /* Fundo principal (Preto absoluto) */
+  --color-neutral-800: 15, 0, 35;       /* Fundo de cards/submenus (Roxo quase preto) */
+  --color-neutral-700: 39, 0, 158;      /* Cor de hovers, linhas e bordas (Seu Roxo) */
+
+  /* Textos (Branco e Roxos) */
+  --color-neutral-100: 255, 255, 255;   /* Texto principal (Branco) */
+  --color-neutral-300: 210, 190, 255;   /* Textos secundários */
+  --color-neutral-400: 100, 70, 220;    /* Textos do rodapé e mudados */
+
+  /* Detalhes Base (Roxo #27009E) */
+  --color-primary-400: 60, 20, 190;
+  --color-primary-500: 39, 0, 158;      /* Cor dos links globais */
+  --color-primary-600: 25, 0, 110;
+
+  /* Destaques (Amarelo #FBFF00) */
+  --color-secondary-500: 251, 255, 0;    /* Apenas para realces finos */
+}
+
+/* --- FORÇAR BOTÕES DO MENU SUPERIOR E ÍCONES EM ROXO --- */
+header a, 
+header button, 
+header .nav-link {
+  color: rgb(39, 0, 158) !important; /* Deixa o texto/ícone do menu roxo */
+}
+
+header a:hover, 
+header button:hover {
+  color: rgb(251, 255, 0) !important; /* Muda para o amarelo de destaque ao passar o mouse */
+  background-color: rgba(39, 0, 158, 0.2) !important; /* Fundo do botão com roxo translúcido */
+}
+
+/* --- ALTERAR APENAS O TÍTULO DOS CARDS PARA BRANCO --- */
+main a h2,
+main a h3,
+main a .font-bold {
+  color: rgb(255, 255, 255) !important;
+}
+
+/* Cor de destaque (amarelo) no título ao passar o mouse no card */
+main a:hover h2,
+main a:hover h3,
+main a:hover .font-bold {
+  color: rgb(251, 255, 0) !important;
+}

@@ -1,0 +1,289 @@
+---
+# Só mude aqui!!!!
+author: "Hugo Filho"
+title: "Relatório de Aula Prática 03 - Como Usar o LEEM"
+bibliography: referencias.bib
+# A partir daqui nao faca alteracoes!!!!!
+link-citations: true
+csl: associacao-brasileira-de-normas-tecnicas-ipea.csl
+subtitle: "<a href='https://bendeivide.github.io/courses/epaec/' target='_blank'>Estatística e Probabilidade</a> </br> <a href='https://bendeivide.github.io' target='_blank'>Prof. Ben Dêivide (DEFIM/CAP/UFSJ)</a>"
+output:
+  blogdown::html_page:
+    toc: true
+    number_sections: true
+---
+<div class="logos" style="display: flex; justify-content: center; align-items: center; height: 200px; gap: 20px;">
+  <a href="https://ufsj.edu.br">
+    <img src="imagens/ufsj.png" width="220px">
+  </a>
+  <a href="https://ufsj.edu.br/defim">
+    <img src="imagens/defim.png" width="220px">
+  </a>
+</div>
+
+
+## O que é o LEEM?
+
+  O **Laboratório de Ensino de Estatística e Matemática (LEEM)** é um pacote educacional para matemática e estatística tanto a nível escolar quanto superior. 
+  Desenvolvido pelo professor da atual disciplina, **Ben Dêivide**, tem como objetivo auxiliar no processo de ensino e aprendizagem do conteúdo no ambiente **R**.
+
+## Como Utilizar?
+  
+  O pacote **LEEM** precisa de um interpretador **R** para funcionar e, para auxiliar no desenvolvimento dos códigos, é de suma importância a utilização de uma **IDE**. No nosso caso, utilizaremos o RStudio.
+
+### Ambiente de Desenvolvimento R
+    
+  - O arquivo de instalação do interpretador R pode ser encontrado no seguinte [link](https://cran.rstudio.com/) .
+  
+  - Já o link para download do RStudio pode ser acessado clicando [aqui](https://posit.co/download/rstudio-desktop) 
+
+### Instalação das Bibliotecas
+
+  Com o R e o RStudio instalados, precisamos adicionar a biblioteca ao ambiente. Atualmente, existem dois métodos para isso:
+  
+**1. Via CRAN**
+
+ Para isso, basta a seguinte linha de comando dentro do RStudio:
+  
+```r
+install.packages("leem")
+```
+**2. Via GitHub (recomendável)**
+
+ A instalação via GitHub necessita da instalação de outras bibliotecas dependentes. A seguir os códigos que devem ser rodados linha por linha
+  
+```r
+# Instalar os pacotes dependentes
+pkgs <- c("manipulate", "tkRplotR", "tkrplot", "crayon", "diagram")
+install.packages(pkgs)
+# install.packages("devtools")
+devtools::install_github("bendeivide/leem")
+```
+ As bibliotecas dependentes instaladas são:
+ 
+ - **devtools:** Ferramentas de desenvolvimento 
+ - **tkrplot** e **tkRplotR:** Exibição de gráficos em janelas externas
+ - **manipulate:** Interatividade em tempo real
+ - **crayon:** Estilização de terminal
+ - **diagram:** Construção de diagramas e fluxogramas
+
+::: {.callout-note}
+A biblioteca **tcltk** geralmente é instalada junto com o **R**. Caso ela não esteja no sistema, é necessário instalá-la para o funcionamento das interfaces gráficas.
+:::
+
+### Importação do LEEM Para o Ambiente R
+
+  Com o ambiente e as bibliotecas instalados, basta importar a biblioteca **LEEM** para o ambiente através da seguinte linha de código:
+  
+```r
+library(leem)
+```
+  Agora a biblioteca está pronta para uso, podendo ser testada com o comando para abrir sua interface gráfica:
+  
+```r
+leem()
+```
+
+## Funções
+
+ A seguir, serão apresentadas as principais funções e utilidades do pacote **LEEM**
+ 
+ 
+### Tabulação de Dados
+
+  A tabulação consiste em resumir um conjunto de dados brutos em uma tabela de classes com suas devidas frequências. Isso facilita a análise humana: no exemplo a seguir, ao invés de avaliar um vetor com 1000 números isolados, analisaremos uma tabela com apenas 3 faixas de valores, suas frequências e a amplitude total da amostra.
+<br>
+<br>
+  Na biblioteca **LEEM**, utiliza-se a função `new_leem` para transformar um vetor em um objeto do tipo **leem**. Essa função recebe o parâmetro `variable`, que define a natureza do dado (**1** para qualitativa e **2** para quantitativa). Em seguida, a função `tabfreq` utiliza o parâmetro *k* para definir o número de classes que a tabela terá.
+
+
+``` r
+library(leem)
+set.seed(10)
+dados <- rnorm(1000, mean = 100, sd = 2)
+tab <- dados |>
+  new_leem(variable = 2) |>
+  tabfreq(k = 3); tab
+```
+
+```
+## 
+## Table of frequency 
+## Type of variable: continuous
+## 
+##              Classes  Fi      PM   Fr Fac1 Fac2 Fp Fac1p Fac2p
+## 1   90.7 |---  97.25  89  93.975 0.09   89 1000  9   8.9 100.0
+## 2  97.25 |---  103.8 882 100.525 0.88  971  911 88  97.1  91.1
+## 3 103.8 |---  110.35  29 107.075 0.03 1000   29  3 100.0   2.9
+## 
+## ============================================== 
+## Classes: Grouping of classes 
+## Fi: Absolute frequency 
+## PM: Midpoint 
+## Fr: Relative frequency 
+## Fac1: Cumulative frequency (below) 
+## Fac2: Cumulative frequency (above) 
+## Fp: Percentage frequency 
+## Fac1p: Cumulative percentage frequency (below) 
+## Fac2p: Cumulative percentage frequency (above)
+```
+ 
+**Interpretando saídas:**
+
+- **Classes:** São os intervalos de agrupamento dos dados.
+- **Fi:** Frequência absoluta, ou seja, quantos números estão dentro da **Classe**
+- **PM:** Ponto médio, o valor **central** da classe.
+- **Fr:** Frequência relativa, representa a **proporção** de cada classe em relação ao total.
+- **Fac1 / Fac2:** Frequências acumuladas (**"abaixo de"** e **"acima de"**, respectivamente).
+- **Fp / Fac1p / Fac2p:** Representação das **Frequências** em formato de **porcentagem** (%).
+
+### Apresentações Gráficas
+
+O pacote conta com apresentações gráficas próprias para lidar com os dados tabulados, facilitando ainda mais a visualização destes.
+
+#### Histogramas
+
+Os **Histogramas** são utilizados para visualizar a distribuição de dados quantitativos. No **LEEM**, o gráfico é gerado através da função `hist()`, que interpreta automaticamente as classes e frequências calculadas no objeto **leem**.
+
+
+``` r
+tab |>
+  hist(
+    freq = "p", # tipo da frequência
+    bg = FALSE,  # Sem/com fundo
+    barcol = c("blue","purple","yellow"), # Cores nas barras
+    xlab = "Variável X"
+  )
+```
+
+<img src="index_files/figure-html/unnamed-chunk-2-1.png" alt="" width="672" />
+**Principais Parâmetros**
+
+- `freq`: Define o tipo da frequência mostrado
+    - "a" para absoluto(default)
+    - "r" para relativo 
+    - "p" para porcentagem
+- `main`: Título do gráfico
+- `xlab` e `ylab`: Nome dos eixos **x** e **y**, respectivamente
+
+#### Ogivas
+As **Ogivas** são utilizadas para visualizar as frequências acumuladas de um conjunto de dados. No **LEEM** a função `ogive()` que plota tanto o acúmulo "abaixo" quanto o "acima", a mediana pode ser observada pelo cruzamento dessas linhas.
+
+
+``` r
+tab |>
+  ogive(
+    bars = TRUE, # Inserir barras de fac1/2
+    both = TRUE,
+    barcol = c("yellow", "purple"), # cor da barra
+    lpcol = "blue", # cor da linha
+    pch = 8 # Tipo do ponto
+  ) |>
+  insert(
+    type = "median",
+    lcol = "red",
+    ptext = 0.15
+  )
+```
+
+<img src="index_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" />
+**Principais Parâmetros**
+
+- `bars`: Insere as barras de frequência acumulada 1 e 2
+- `both`: Exibe as ogivas simultaneamente, mostrando a mediana
+- `decreasing`: Define a direção da curva, crescente ou decrescente
+
+#### Gráfico de Pizza
+
+O **Gráfico de Pizza** é utilizado para visualizar a composição proporcional das classes em relação ao todo. As frequências relativas do objeto são extraídas pela função `piechart()`
+
+
+``` r
+tab |>
+piechart(
+  col = c("blue","purple","yellow"),
+  border = TRUE,
+)
+```
+
+<img src="index_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" />
+**Principais Parâmetros**
+-`col`: Define as cores das fatias
+-`border`: Insere bordas entre as fatias
+-`labels`: Permite renomear as legendas das fatias
+
+
+### Medidas de Posição
+
+As **Medidas de Posição** (média, moda e mediana) podem ser obtidas através de uma única função no **LEEM**: a `mpos()`. Isso facilita e agiliza a análise dos dados, além de ser integrada com os dados tabulados do objeto **leem**
+
+``` r
+tab |>
+  mpos(grouped = FALSE)
+```
+
+```
+## $average
+## [1] 100.02
+## 
+## $median
+## [1] 99.99
+## 
+## $mode
+## [1] "The data set has no mode!"
+```
+**Principais Parâmetros**
+
+- `grouped`: Alterna entre o cálculo dos dados brutos (False) e dados tabulados **leem** (True)
+- `rounding`: Define o número de casas decimais
+- `details`: Exibe as fórmulas e passo a passo (ideal para fins didáticos)
+
+### Medidas de Dispersão
+As **Medidas de Dispersão** medem o grau de variabilidade dos dados, ou seja, o tanto que a amostra está afastada da média central. Podem ser medidas de 3 formas utilizando o **LEEM**, que serão abordadas a seguir.
+
+- **Variância:** Mede o quão longe os valores da amostra estão da média aritmética através da função `variance()`
+
+``` r
+tab |> variance()
+```
+
+```
+## [1] 4.912963
+```
+- **Desvio Padrão:** É a raiz quadrada da **variância**, indica a dispersão dos dados na mesma unidade de medida da amostra original com `sdev()`.
+
+``` r
+tab |> sdev()
+```
+
+```
+## [1] 2.22
+```
+- **Coeficiente de Variação:** Mede a variabilidade relativa em relação à média, expressa em porcentagem com a função `cv()`
+
+``` r
+tab |> cv()
+```
+
+```
+## [1] 2.22
+```
+**Principais Parâmetros**
+
+Os três possuem parâmetros principais iguais, são eles:
+
+- `grouped`: Alterna entre o cálculo dos dados brutos (False) e dados tabulados **leem** (True)
+- `rounding`: Define o número de casas decimais
+- `details`: Exibe as fórmulas e passo a passo (ideal para fins didáticos)
+
+### Distribuição e Probabilidades
+
+Os cálculos de **Probabilidade** no **LEEM** são feitos através da função `P()`. Essa função aceita intervalos como argumento, além de chamar o `tcltk` para gerar uma interface própria.
+
+- **Distribuição Normal - Probabilidade em um Intervalo:**
+
+
+
+
+
+

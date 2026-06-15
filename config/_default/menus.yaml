@@ -1,0 +1,25 @@
+main:
+  - name: "Projetos"
+    pageRef: "projetos"
+    weight: 10
+  - name: "Estudo"
+    pageRef: "estudo"
+    weight: 20
+  - name: "Tags"
+    pageRef: "tags"
+    weight: 30
+
+  # -- Exemplo de Submenu / Itens filhos --
+  # - name: "Mecatrônica"
+  #   parent: "Projetos"
+  #   pageRef: "projects/mecatronica"
+  #   weight: 10
+
+# footer:
+  # -- Links do Rodapé --
+  # - name: "Tags"
+  #   pageRef: "tags"
+  #   weight: 10
+  # - name: "Categorias"
+  #   pageRef: "categories"
+  #   weight: 20

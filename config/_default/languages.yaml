@@ -1,0 +1,10 @@
+pt-BR:
+  languageName: "Português"
+  weight: 1
+  title: "hugo.docs"
+
+# -- Caso queira adicionar inglês futuramente --
+# en:
+#   languageName: "English"
+#   weight: 2
+#   title: "My Personal Archive"

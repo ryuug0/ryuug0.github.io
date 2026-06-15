@@ -1,0 +1,66 @@
+colorScheme: "custom"
+defaultAppearance: "dark"
+autoSwitchAppearance: true
+enableA11y: false
+enableSearch: true
+enableCodeCopy: true
+enableStructuredBreadcrumbs: false
+replyByEmail: false
+disableImageOptimization: false
+disableImageOptimizationMD: false
+disableTextInHeader: false
+fingerprintAlgorithm: "sha512"
+
+# # Opções extras de customização visual:
+# logo: "img/logo.png"
+# secondaryLogo: "img/secondary-logo.png"
+# description: "Meu arquivo de Engenharia"
+# copyright: "Hugo Filho"
+
+author:
+  name: "Hugo Filho"
+  headline: "Aluno do 9º período de Engenharia Mecatrônica na UFSJ"
+  bio: "" 
+  links:
+    - github: "https://github.com/ryuug0"
+    - email: "mailto:hugomecaf@gmail.com"
+    - linkedin: "https://www.linkedin.com/in/hugorp250/"
+    # -- Outros links prontos para você descomentar e usar futuramente --
+    # - email: "mailto:seu-email@example.com"
+    # - linkedin: "https://linkedin.com/in/username"
+    # - steam: "https://steamcommunity.com/profiles/userid"
+    # - youtube: "https://youtube.com/username"
+    # - instagram: "https://instagram.com/username"
+    # - whatsapp: "https://wa.me/seu-numero"
+
+header:
+  layout: "fixed-fill-blur"
+
+footer:
+  showMenu: true
+  showCopyright: true
+  showThemeAttribution: false
+  showAppearanceSwitcher: true
+  showScrollToTop: true
+
+homepage:
+  layout: "profile"
+  showRecent: false
+  showRecentItems: 0
+  cardView: true
+
+article:
+  showDate: true
+  showAuthor: false
+  showHero: false
+  showBreadcrumbs: false
+  showDraftLabel: true
+  showReadingTime: true
+  showTableOfContents: true
+  showWordCount: false
+
+list:
+  showHero: false
+  showSummary: false
+  groupByYear: true
+  cardView: true

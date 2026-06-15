@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Projetos on hugo.docs</title>
+    <link>/projetos/</link>
+    <description>Recent content in Projetos on hugo.docs</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>pt-br</language>
+    <copyright>© 2026 Hugo Filho</copyright>
+    <lastBuildDate>Mon, 15 Jun 2026 00:48:26 -0300</lastBuildDate><atom:link href="/projetos/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>ECAP</title>
+      <link>/projetos/ecap/</link>
+      <pubDate>Mon, 15 Jun 2026 00:48:26 -0300</pubDate>
+      
+      <guid>/projetos/ecap/</guid>
+      <description></description>
+      
+    </item>
+    
+  </channel>
+</rss>
